@@ -70,7 +70,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.02}
 .blk h4{font-size:11pt;font-weight:600;margin-bottom:1.5mm}
 .blk h4::before{content:"";display:inline-block;width:2mm;height:2mm;background:var(--lime);border:1px solid var(--ink);border-radius:50%;margin-right:2mm;vertical-align:1px}
 .blk p{font-size:9.2pt;line-height:1.6;color:#2E302A}
-.imgs{display:grid;gap:3mm;align-content:start;justify-content:start}
+.imgs{display:grid;gap:3mm;align-content:center;justify-content:center}
 .imgs figure{background:var(--soft);overflow:hidden;min-height:0;min-width:0}
 .imgs img{width:100%;height:100%;object-fit:cover;display:block}
 .imgs.fit img{object-fit:contain}
@@ -131,7 +131,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.02}
       var iw=ih*a; if(iw>W){iw=W;ih=W/a}
       var c=Math.max(1,Math.floor((W+G)/(iw+G)));
       var cnt=Math.min(ims.length,r*c);
-      if(!best||cnt>best.n)best={n:cnt,c:c,iw:iw,ih:ih};
+      var sc=cnt*iw*ih;
+      if(!best||sc>best.s)best={n:cnt,c:c,iw:iw,ih:ih,s:sc};
     }
     var c=Math.min(best.c,best.n);
     return {n:best.n,html:'<div class="imgs" style="grid-template-columns:repeat('+c+','+best.iw.toFixed(1)+'mm);grid-auto-rows:'+best.ih.toFixed(1)+'mm">'+ims.slice(0,best.n).map(function(m){return '<figure><img src="'+src(m)+'" alt=""></figure>'}).join('')+'</div>'};
@@ -147,7 +148,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.01em;line-height:1.02}
     var txt=hasText?'<div class="txt">'+blocks.slice(0,3).map(function(b){return '<div class="blk">'+(b.h_en?'<h4>'+esc(b.h_en)+'</h4>':'')+'<p>'+esc(b.p_en)+'</p></div>'}).join('')+'</div>':'';
     page('proj','<div class="pad">'+head(false)+'<div class="body'+(hasText?' with-text':'')+'">'+txt+L1.html+'</div></div>');
     var rest=ims.slice(L1.n);
-    for(var k=0;k<2&&rest.length>=2;k++){var L2=layout(rest,true);page('proj','<div class="pad">'+head(true)+'<div class="body">'+L2.html+'</div></div>');rest=rest.slice(L2.n)}
+    for(var k=0;k<2&&rest.length>=1;k++){var L2=layout(rest,true);page('proj','<div class="pad">'+head(true)+'<div class="body">'+L2.html+'</div></div>');rest=rest.slice(L2.n)}
   });
 
   var email=data.agency.email, phone=data.agency.phone||data.agency.whatsapp;
