@@ -1339,7 +1339,7 @@ ${formHTML()}
   app.innerHTML=`<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
 <a class="brand" href="#top" aria-label="XLARGE home">${logo("h","logo-h")}</a>
 <ul id="menu"><li><a href="#work" data-nav="work">${t("work")}</a></li><li><a href="#services" data-nav="services">${t("services")}</a></li><li><a href="#about" data-nav="about">${t("about")}</a></li><li><a href="#contact" data-nav="contact">${t("contact")}</a></li></ul>
-<div class="nav-r"><div class="nav-socs">${socials()}</div><button class="lang" type="button" id="lang" aria-label="${L==="ar"?"Switch to English":"التبديل للعربية"}">${L==="ar"?"EN":"ع"}</button><a class="btn btn-lime nav-cta" href="#contact">${t("start")}</a><button class="menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false">${svgI('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button></div>
+<div class="nav-r"><button class="lang" type="button" id="lang" aria-label="${L==="ar"?"Switch to English":"التبديل للعربية"}">${L==="ar"?"EN":"ع"}</button><a class="btn btn-lime nav-cta" href="#contact">${t("start")}</a><button class="menu-btn" type="button" id="menu-btn" aria-label="Menu" aria-expanded="false">${svgI('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button></div>
 </div></nav>
 <main id="page" class="page-${st.page}${st.jump?" pg-in":""}">${(parts[st.page]||parts.home)()}</main>
 <footer><div class="wrap">
